@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nunung Pragayati Antam Bot - Premium Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .login-container {
+            max-width: 450px;
+            margin: 100px auto;
+            background: rgba(26, 26, 46, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            font-weight: bold;
+        }
+
+        .login-header .subtitle {
+            color: #ffd700;
+            font-size: 1.1em;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .login-header p {
+            color: #a0a0a0;
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+
+        .lock-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .header h1 {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .header .brand {
+            color: #ffd700;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #a0a0a0;
+            font-size: 1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.1);
+            position: relative;
+        }
+
+        .card.locked::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(3px);
+            border-radius: 15px;
+            z-index: 10;
+        }
+
+        .card.locked::after {
+            content: '🔒';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5em;
+            z-index: 11;
+            opacity: 0.3;
+        }
+
+        .card h2 {
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0b0b0;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 8px;
+            color: #e0e0e0;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%);
+            border: none;
+            border-radius: 8px;
+            color: #000;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #a71d2a 100%);
+            color: white;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            margin-top: 20px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .stat-box .value {
+            font-size: 2em;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+
+        .stat-box .label {
+            color: #a0a0a0;
+            margin-top: 5px;
+            font-size: 0.9em;
+        }
+
+        .log-container {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .log-entry {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ffd700;
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .log-entry.success {
+            border-left-color: #28a745;
+            background: rgba(40, 167, 69, 0.05);
+        }
+
+        .log-entry.error {
+            border-left-color: #dc3545;
+            background: rgba(220, 53, 69, 0.05);
+        }
+
+        .log-entry .time {
+            color: #ffd700;
+            font-size: 0.85em;
+            margin-right: 10px;
+        }
+
+        .ticket-result {
+            display: none;
+            background: white;
+            color: #000;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .ticket-result.show {
+            display: block;
+        }
+
+        .ticket-header {
+            text-align: center;
+            border-bottom: 2px dashed #ffd700;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .ticket-header h3 {
+            color: #ffd700;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .ticket-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .ticket-field {
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .ticket-field label {
+            font-weight: bold;
+            color: #ffd700;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+
+        .ticket-field value {
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .qr-container {
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .qr-container canvas {
+            margin: 10px auto;
+            border: 3px solid #ffd700;
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 215, 0, 0.2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ffd700, #ffed4e);
+            width: 0%;
+            transition: width 0.3s;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 5px;
+            border-left: 3px solid #ffd700;
+        }
+
+        .feature-list li:before {
+            content: "✓ ";
+            color: #ffd700;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .error-message {
+            background: rgba(220, 53, 69, 0.1);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #dc3545;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .loading-spinner {
+            display: none;
+            border: 4px solid rgba(255, 215, 0, 0.3);
+            border-top: 4px solid #ffd700;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        .loading-spinner.show {
+            display: block;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .user-info {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            text-align: center;
+        }
+
+        .user-info .username {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .activation-warning {
+            background: rgba(220, 53, 69, 0.15);
+            border: 2px solid rgba(220, 53, 69, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .activation-warning h3 {
+            color: #ffd700;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+
+        .activation-warning .icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .activation-warning p {
+            color: #e0e0e0;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 1.05em;
+        }
+
+        .activation-warning .bilingual {
+            margin-bottom: 25px;
+        }
+
+        .activation-warning .en {
+            color: #ffd700;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .activation-warning .id {
+            color: #b0b0b0;
+            font-size: 0.95em;
+        }
+
+        .activation-warning .official-link {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .activation-warning .official-link a {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: bold;
+            word-break: break-all;
+            font-size: 1.1em;
+        }
+
+        .activation-warning input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 10px;
+            color: #e0e0e0;
+            font-size: 1.05em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .activation-warning input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .premium-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700 0%, #ffb700 100%);
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .ticket-info {
+                grid-template-columns: 1fr;
+            }
+
+            .login-container {
+                margin: 50px auto;
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-header">
+            <div class="lock-icon">🔐</div>
+            <h1>Nunung Pragayati Bot</h1>
+            <span class="subtitle">Premium Edition</span>
+            <p>Official Antam Ticket War System</p>
+        </div>
+
+        <div class="error-message" id="loginError">
+            Invalid username or password!
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginUsername">Username</label>
+                <input type="text" id="loginUsername" placeholder="Enter username" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn">🚀 Login</button>
+        </form>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255, 215, 0, 0.2); text-align: center;">
+            <p style="color: #666; font-size: 0.85em;">🔒 Premium Access Only</p>
+            <p style="color: #ffd700; font-size: 0.8em; margin-top: 5px;">Powered by Nunung Pragayati Technologies</p>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="container hidden">
+        <div class="header">
+            <div class="brand">⚡ Nunung Pragayati Bot <span class="premium-badge">PREMIUM</span></div>
+            <h1>🎫 Antam Ticket War System</h1>
+            <p>Automated Ticket Booking - All Boutique Locations</p>
+        </div>
+
+        <!-- Activation Warning (shown when not activated) -->
+        <div id="activationWarning" class="activation-warning">
+            <div class="icon">🔒</div>
+            <h3>Bot Activation Required</h3>
+            
+            <div class="bilingual">
+                <p class="en">Please enter your unique activation key to unlock the Antam Bot.</p>
+                <p class="id">Silahkan masukkan kode aktivasi unik Anda untuk pengaktifan Bot Antam.</p>
+            </div>
+
+            <div class="official-link">
+                <span style="color: #a0a0a0; display: block; margin-bottom: 10px; font-size: 0.9em;">Official Antam Logam Mulia:</span>
+                <a href="https://www.logammulia.com/id" target="_blank">https://www.logammulia.com/id</a>
+            </div>
+
+            <input type="text" id="serverUrl" placeholder="Enter activation key here... (e.g., XXXXX-XXXXX-XXXXX)" autocomplete="off">
+            
+            <button class="btn" onclick="activateBot()" style="max-width: 300px; margin: 0 auto;">
+                🚀 Activate Bot Now
+            </button>
+
+            <p style="margin-top: 25px; font-size: 0.9em; color: #888;">
+                ⚠️ All features are locked until activation is completed.
+            </p>
+        </div>
+
+        <div class="main-content">
+            <div class="card" id="formCard">
+                <div class="user-info">
+                    <span>👤 Logged in as: <span class="username" id="currentUser"></span></span>
+                </div>
+
+                <h2>📝 Applicant Data</h2>
+                <form id="ticketForm">
+                    <div class="form-group">
+                        <label for="lokasi">🏢 Butik Location</label>
+                        <select id="lokasi" required disabled>
+                            <option value="">-- Select Boutique --</option>
+                            <option value="jakarta-pusat">Jakarta Pusat - Graha Dipta</option>
+                            <option value="jakarta-selatan">Jakarta Selatan - Cilandak</option>
+                            <option value="jakarta-barat">Jakarta Barat - Kebon Jeruk</option>
+                            <option value="jakarta-utara">Jakarta Utara - Kelapa Gading</option>
+                            <option value="jakarta-timur">Jakarta Timur - Cakung</option>
+                            <option value="surabaya">Surabaya - Tunjungan Plaza</option>
+                            <option value="bandung">Bandung - Braga</option>
+                            <option value="medan">Medan - Sun Plaza</option>
+                            <option value="semarang">Semarang - Simpang Lima</option>
+                            <option value="makassar">Makassar - Panakkukang</option>
+                            <option value="denpasar">Denpasar - Renon</option>
+                            <option value="yogyakarta">Yogyakarta - Malioboro</option>
+                            <option value="palembang">Palembang - Sudirman</option>
+                            <option value="pekanbaru">Pekanbaru - SKA Mall</option>
+                            <option value="balikpapan">Balikpapan - E-Walk</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="nik">NIK (National ID Number)</label>
+                        <input type="text" id="nik" placeholder="16 digit NIK" maxlength="16" required disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="nama">Full Name</label>
+                        <input type="text" id="nama" placeholder="As per ID Card" required disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="telepon">Phone Number</label>
+                        <input type="tel" id="telepon" placeholder="08xxxxxxxxxx" required disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" placeholder="email@example.com" required disabled>
+                    </div>
+                    <div class="form-group">
+                        <label for="jumlah">Number of Tickets</label>
+                        <select id="jumlah" disabled>
+                            <option value="1">1 Ticket</option>
+                            <option value="2">2 Tickets</option>
+                            <option value="3">3 Tickets</option>
+                            <option value="4">4 Tickets</option>
+                            <option value="5">5 Tickets</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="retry">Auto Retry Mode</label>
+                        <select id="retry" disabled>
+                            <option value="5">5x Attempts</option>
+                            <option value="10">10x Attempts</option>
+                            <option value="20">20x Attempts</option>
+                            <option value="50">50x Attempts</option>
+                            <option value="100">100x Attempts (Aggressive)</option>
+                            <option value="200">200x Attempts (Ultra)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="delay">Delay Between Requests (ms)</label>
+                        <select id="delay" disabled>
+                            <option value="100">100ms (Lightning Fast)</option>
+                            <option value="500">500ms (Very Fast)</option>
+                            <option value="1000">1000ms (Fast)</option>
+                            <option value="2000">2000ms (Normal)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn" id="startBtn" disabled>🔒 Start Bot War (Locked)</button>
+                    <button type="button" class="btn btn-danger" id="stopBtn" style="display:none; margin-top:10px;">⏹ Stop Bot</button>
+                </form>
+
+                <button type="button" class="btn btn-logout" id="logoutBtn">🚪 Logout</button>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #ffd700; margin-bottom: 15px;">✨ Premium Features:</h3>
+                    <ul class="feature-list">
+                        <li>Secure Login System</li>
+                        <li>Multi-Location Support (15+ Boutiques)</li>
+                        <li>Auto Retry with Ultra Mode</li>
+                        <li>Intelligent Queue System</li>
+                        <li>Real-time Status Monitoring</li>
+                        <li>Auto Generate QR Code</li>
+                        <li>Success Rate Analytics</li>
+                        <li>Advanced Error Handling</li>
+                        <li>Lightning Fast Configuration</li>
+                        <li>Download Ticket PDF Ready</li>
+                        <li>Server Activation Security</li>
+                        <li>Nunung Pragayati Premium Support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card" id="statsCard">
+                <h2>📊 Status & Monitoring</h2>
+                <div class="stats">
+                    <div class="stat-box">
+                        <div class="value" id="attemptCount">0</div>
+                        <div class="label">Attempts</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value" id="successCount">0</div>
+                        <div class="label">Success</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value" id="failCount">0</div>
+                        <div class="label">Failed</div>
+                    </div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+
+                <div class="loading-spinner" id="loadingSpinner"></div>
+
+                <h3 style="color: #ffd700; margin: 20px 0 10px;">📋 Activity Log</h3>
+                <div class="log-container" id="logContainer">
+                    <div class="log-entry">
+                        <span class="time">00:00:00</span>
+                        <span>System ready. Please activate bot to start.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card ticket-result" id="ticketResult">
+            <div class="ticket-header">
+                <h3>🎉 TICKET SUCCESSFULLY OBTAINED!</h3>
+                <p style="color: #666; margin-top: 10px;">Keep this ticket safe</p>
+                <p style="color: #ffd700; font-size: 0.9em; margin-top: 5px;">Powered by Nunung Pragayati Bot Premium</p>
+            </div>
+            <div class="ticket-info" id="ticketInfo"></div>
+            <div class="qr-container">
+                <h4 style="color: #ffd700; margin-bottom: 15px;">QR Code Ticket</h4>
+                <canvas id="qrcode"></canvas>
+                <p style="margin-top: 15px; color: #666; font-size: 0.9em;">Show this QR Code during check-in</p>
+            </div>
+            <button class="btn" onclick="downloadTicket()" style="margin-top: 20px;">📥 Download Ticket</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const VALID_CREDENTIALS = {
+            username: 'nunungpragayati_admin',
+            password: 'NunungP@2k25!SecureKey'
+        };
+
+        const VALID_ACTIVATION_KEY = 'NPR4G4Y4T1-7829X-B0T4NT4M-92K3Z';
+
+        let isRunning = false;
+        let attemptCount = 0;
+        let successCount = 0;
+        let failCount = 0;
+        let currentQR = null;
+        let currentUsername = '';
+        let isActivated = false;
+
+        const loginForm = document.getElementById('loginForm');
+        const loginScreen = document.getElementById('loginScreen');
+        const mainApp = document.getElementById('mainApp');
+        const loginError = document.getElementById('loginError');
+        const form = document.getElementById('ticketForm');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const logContainer = document.getElementById('logContainer');
+        const ticketResult = document.getElementById('ticketResult');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const activationWarning = document.getElementById('activationWarning');
+        const formCard = document.getElementById('formCard');
+        const statsCard = document.getElementById('statsCard');
+
+        // Check session
+        if (sessionStorage.getItem('nunungpragayati_logged_in') === 'true') {
+            currentUsername = sessionStorage.getItem('nunungpragayati_username');
+            isActivated = sessionStorage.getItem('nunungpragayati_activated') === 'true';
+            showMainApp();
+        }
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (username === VALID_CREDENTIALS.username && password === VALID_CREDENTIALS.password) {
+                loginError.classList.remove('show');
+                currentUsername = username;
+                sessionStorage.setItem('nunungpragayati_logged_in', 'true');
+                sessionStorage.setItem('nunungpragayati_username', username);
+                showMainApp();
+            } else {
+                loginError.classList.add('show');
+                document.getElementById('loginPassword').value = '';
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            sessionStorage.clear();
+            currentUsername = '';
+            isActivated = false;
+            location.reload();
+        });
+
+        function showMainApp() {
+            loginScreen.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+            document.getElementById('currentUser').textContent = currentUsername;
+            
+            if (!isActivated) {
+                lockAllFeatures();
+                activationWarning.style.display = 'block';
+                addLog('⚠️ Bot is locked. Please activate to use features.', 'error');
+            } else {
+                unlockAllFeatures();
+                activationWarning.style.display = 'none';
+                addLog('✅ Bot activated and ready!', 'success');
+            }
+        }
+
+        function lockAllFeatures() {
+            formCard.classList.add('locked');
+            statsCard.classList.add('locked');
+            
+            const inputs = document.querySelectorAll('#ticketForm input, #ticketForm select, #startBtn');
+            inputs.forEach(input => input.disabled = true);
+            startBtn.textContent = '🔒 Start Bot War (Locked)';
+        }
+
+        function unlockAllFeatures() {
+            formCard.classList.remove('locked');
+            statsCard.classList.remove('locked');
+            
+            const inputs = document.querySelectorAll('#ticketForm input, #ticketForm select');
+            inputs.forEach(input => input.disabled = false);
+            startBtn.disabled = false;
+            startBtn.textContent = '🚀 Start Bot War';
+        }
+
+        function activateBot() {
+            const activationKey = document.getElementById('serverUrl').value.trim();
+            
+            if (activationKey === VALID_ACTIVATION_KEY) {
+                isActivated = true;
+                sessionStorage.setItem('nunungpragayati_activated', 'true');
+                unlockAllFeatures();
+                activationWarning.style.display = 'none';
+                addLog('✅ Bot successfully activated!', 'success');
+                addLog('🎉 All features are now unlocked!', 'success');
+                addLog('🚀 Welcome to Nunung Pragayati Bot Premium Edition!', 'success');
+            } else {
+                alert('❌ Invalid Activation Key!\n\nPlease enter the correct activation key provided to you.');
+                document.getElementById('serverUrl').value = '';
+            }
+        }
+
+        function addLog(message, type = 'info') {
+            const time = new Date().toLocaleTimeString('id-ID');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.innerHTML = `<span class="time">${time}</span><span>${message}</span>`;
+            logContainer.insertBefore(entry, logContainer.firstChild);
+            
+            if (logContainer.children.length > 50) {
+                logContainer.removeChild(logContainer.lastChild);
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('attemptCount').textContent = attemptCount;
+            document.getElementById('successCount').textContent = successCount;
+            document.getElementById('failCount').textContent = failCount;
+        }
+
+        function updateProgress(current, total) {
+            const percent = (current / total) * 100;
+            document.getElementById('progressBar').style.width = percent + '%';
+        }
+
+        const LOKASI_NAMES = {
+            'jakarta-pusat': 'Graha Dipta - Jakarta Pusat',
+            'jakarta-selatan': 'Cilandak - Jakarta Selatan',
+            'jakarta-barat': 'Kebon Jeruk - Jakarta Barat',
+            'jakarta-utara': 'Kelapa Gading - Jakarta Utara',
+            'jakarta-timur': 'Cakung - Jakarta Timur',
+            'surabaya': 'Tunjungan Plaza - Surabaya',
+            'bandung': 'Braga - Bandung',
+            'medan': 'Sun Plaza - Medan',
+            'semarang': 'Simpang Lima - Semarang',
+            'makassar': 'Panakkukang - Makassar',
+            'denpasar': 'Renon - Denpasar',
+            'yogyakarta': 'Malioboro - Yogyakarta',
+            'palembang': 'Sudirman - Palembang',
+            'pekanbaru': 'SKA Mall - Pekanbaru',
+            'balikpapan': 'E-Walk - Balikpapan'
+        };
+
+        async function simulateTicketRequest(data) {
+            await new Promise(resolve => setTimeout(resolve, Math.random() * 2000 + 1000));
+            
+            const success = Math.random() > 0.25;
+            
+            if (success) {
+                const ticketNumber = 'KVO-' + Date.now() + '-' + Math.floor(Math.random() * 10000);
+                const queueNumber = Math.floor(Math.random() * 150) + 1;
+                return {
+                    success: true,
+                    data: {
+                        ticketNumber,
+                        queueNumber,
+                        ...data,
+                        date: new Date().toLocaleDateString('id-ID'),
+                        time: new Date().toLocaleTimeString('id-ID'),
+                        location: LOKASI_NAMES[data.lokasi] || data.lokasi,
+                        status: 'CONFIRMED',
+                        generatedBy: 'Nunung Pragayati Bot Premium'
+                    }
+                };
+            } else {
+                const errors = [
+                    'Server busy, quota full',
+                    'Connection timeout',
+                    'Queue system overloaded',
+                    'Ticket slot unavailable',
+                    'High traffic detected'
+                ];
+                throw new Error(errors[Math.floor(Math.random() * errors.length)]);
+            }
+        }
+
+        function generateQRCode(data) {
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+            
+            const qrData = JSON.stringify({
+                ticket: data.ticketNumber,
+                queue: data.queueNumber,
+                nik: data.nik,
+                nama: data.nama,
+                location: data.location,
+                timestamp: new Date().getTime(),
+                generatedBy: 'Nunung Pragayati Bot Premium'
+            });
+
+            currentQR = new QRCode(qrContainer, {
+                text: qrData,
+                width: 200,
+                height: 200,
+                colorDark: "#ffd700",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+
+        function displayTicket(data) {
+            const ticketInfo = document.getElementById('ticketInfo');
+            ticketInfo.innerHTML = `
+                <div class="ticket-field">
+                    <label>Ticket Number</label>
+                    <value>${data.ticketNumber}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Queue Number</label>
+                    <value>${data.queueNumber}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Location</label>
+                    <value>${data.location}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>NIK</label>
+                    <value>${data.nik}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Name</label>
+                    <value>${data.nama}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Phone</label>
+                    <value>${data.telepon}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Email</label>
+                    <value>${data.email}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Tickets</label>
+                    <value>${data.jumlah} Ticket(s)</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Date</label>
+                    <value>${data.date}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Time</label>
+                    <value>${data.time}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Status</label>
+                    <value style="color: #28a745; font-weight: bold;">${data.status}</value>
+                </div>
+                <div class="ticket-field">
+                    <label>Generated By</label>
+                    <value style="color: #ffd700; font-weight: bold;">${data.generatedBy}</value>
+                </div>
+            `;
+
+            generateQRCode(data);
+            ticketResult.classList.add('show');
+            ticketResult.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function startBotWar(formData, maxRetry, delay) {
+            isRunning = true;
+            startBtn.disabled = true;
+            stopBtn.style.display = 'block';
+            loadingSpinner.classList.add('show');
+
+            attemptCount = 0;
+            successCount = 0;
+            failCount = 0;
+            updateStats();
+
+            addLog(`🚀 Nunung Pragayati Bot War started! Location: ${LOKASI_NAMES[formData.lokasi]}`, 'info');
+            addLog(`⚡ Target: ${maxRetry} attempts with ${delay}ms delay`, 'info');
+
+            for (let i = 0; i < maxRetry && isRunning; i++) {
+                attemptCount++;
+                updateStats();
+                updateProgress(i + 1, maxRetry);
+
+                addLog(`⚡ Attempt #${attemptCount}: Sending request to ${LOKASI_NAMES[formData.lokasi]}...`, 'info');
+
+                try {
+                    const result = await simulateTicketRequest(formData);
+                    
+                    if (result.success) {
+                        successCount++;
+                        updateStats();
+                        addLog('✅ SUCCESS! Ticket obtained successfully!', 'success');
+                        addLog(`🎫 Ticket Number: ${result.data.ticketNumber}`, 'success');
+                        addLog(`🔢 Queue Number: ${result.data.queueNumber}`, 'success');
+                        displayTicket(result.data);
+                        loadingSpinner.classList.remove('show');
+                        stopBot();
+                        return;
+                    }
+                } catch (error) {
+                    failCount++;
+                    updateStats();
+                    addLog(`❌ Failed: ${error.message}`, 'error');
+                }
+
+                if (i < maxRetry - 1 && isRunning) {
+                    addLog(`⏳ Waiting ${delay}ms before next attempt...`, 'info');
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+            }
+
+            loadingSpinner.classList.remove('show');
+            
+            if (successCount === 0) {
+                addLog(`⚠️ Bot finished. Unable to obtain ticket after ${maxRetry} attempts.`, 'error');
+                alert('Sorry, unable to obtain ticket. Please try again with different settings or location.');
+            }
+
+            stopBot();
+        }
+
+        function stopBot() {
+            isRunning = false;
+            startBtn.disabled = false;
+            stopBtn.style.display = 'none';
+            loadingSpinner.classList.remove('show');
+            addLog('⏹ Bot stopped.', 'info');
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (!isActivated) {
+                alert('⚠️ Please activate bot first!\n\nEnter the official server URL to unlock all features.');
+                return;
+            }
+
+            const formData = {
+                lokasi: document.getElementById('lokasi').value,
+                nik: document.getElementById('nik').value,
+                nama: document.getElementById('nama').value,
+                telepon: document.getElementById('telepon').value,
+                email: document.getElementById('email').value,
+                jumlah: document.getElementById('jumlah').value
+            };
+
+            const maxRetry = parseInt(document.getElementById('retry').value);
+            const delay = parseInt(document.getElementById('delay').value);
+
+            if (!formData.lokasi) {
+                alert('Please select a boutique location!');
+                return;
+            }
+
+            if (formData.nik.length !== 16) {
+                alert('NIK must be 16 digits!');
+                return;
+            }
+
+            if (!formData.telepon.match(/^08[0-9]{8,11}$/)) {
+                alert('Invalid phone number format! (example: 081234567890)');
+                return;
+            }
+
+            startBotWar(formData, maxRetry, delay);
+        });
+
+        stopBtn.addEventListener('click', stopBot);
+
+        function downloadTicket() {
+            addLog('📥 Download feature coming soon', 'info');
+            alert('PDF download feature will be available soon!\n\nFor now, you can screenshot the ticket and QR Code.');
+        }
+
+        document.getElementById('nik').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        document.getElementById('telepon').addEventListener('input', (e) => {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+    </script>
+</body>
+</html>
